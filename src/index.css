@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Agrave Pro", fantasy;
+  user-select: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Playfair Display", serif;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+body.light {
+  background: linear-gradient(90deg, #ecfaff, #ffe7ec);
+}

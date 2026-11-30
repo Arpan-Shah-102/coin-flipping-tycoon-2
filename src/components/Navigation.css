@@ -1,0 +1,42 @@
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  padding: 0 20px;
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+
+  & h2 {
+    font-size: 28px;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+  }
+
+  & svg {
+    fill: black;
+    height: 30px;
+    width: 30px;
+    stroke: black;
+    stroke-width: 0.5px;
+    cursor: pointer;
+    filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.25));
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      transform: translate(-1px, -1px);
+      filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.25));
+    }
+    &:active {
+      transform: translate(1px, 1px);
+      filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.25));
+      opacity: 0.8;
+    }
+  }
+}
+body.light nav {
+  background-color: white;
+  border-bottom: 4px solid black;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.5);
+}

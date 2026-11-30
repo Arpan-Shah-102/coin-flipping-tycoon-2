@@ -1,0 +1,34 @@
+button {
+  font-size: 18px;
+  font-weight: bold;
+  padding: 4px 8px;
+  border: 2px solid black;
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+  }
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0.5), inset 1px 1px 0 rgba(0, 0, 0, 0.5);
+    opacity: 0.8;
+  }
+
+  &.red {
+    background-color: #ff4d4d;
+    color: white;
+  }
+  &.green {
+    background-color: #4dff4d;
+    color: white;
+  }
+  &.blue {
+    background-color: #42A5F5;
+    color: white;
+  }
+}
