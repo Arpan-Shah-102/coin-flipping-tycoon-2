@@ -22,13 +22,36 @@ button {
   &.red {
     background-color: #ff4d4d;
     color: white;
+
+    &:hover {
+      background-color: #ff4d4d;
+      color: white;
+    }
   }
   &.green {
     background-color: #4dff4d;
     color: white;
+
+    &:hover {
+      background-color: #4dff4d;
+      color: white;
+    }
   }
   &.blue {
     background-color: #42A5F5;
     color: white;
+
+    &:hover {
+      background-color: #42A5F5;
+      color: white;
+    }
+  }
+  &.secondary {
+    background-color: white;
+    color: black;
+  }
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.75;
   }
 }
