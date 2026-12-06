@@ -58,8 +58,7 @@ export function Coin({ money, setMoney, betLeverage, selectedCoinSkin }) {
       sideButtons.forEach(button => button.disabled = false);
 
       if (result == (sideSelected == 'heads' ? 0 : 1)) {
-        const winnings = betAmount * 2;
-        setMoney(Number(money) + winnings);
+        setMoney(Number(money) + betAmount);
       }
     }, 1000);
   }

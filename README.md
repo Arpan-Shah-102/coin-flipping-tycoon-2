@@ -13,6 +13,12 @@ A tycoon game where you have to try and guess if a coin will land on heads or ta
 
 ### Update Log
 
+#### Navbar Update V1.0 - 12/5/2026
+1. Make Menu Screen
+2. Made menu toggle work
+3. Made Achievement Screen
+4. Made Achievement toggle work
+
 #### Coin Update V0.9 - 11/30/2026
 1. Changing Coin Side Works
 2. Changing Bets Works
