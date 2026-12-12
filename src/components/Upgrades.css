@@ -1,0 +1,18 @@
+.upgrades-section {
+  gap: 20px !important;
+
+  & h2 {
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+  }
+  & h3 {
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+    text-align: center;
+  }
+  
+  & .inner-section.upgrades-inner-chances {
+
+  }
+  & .inner-section.upgrades-inner-leverage {
+
+  }
+}

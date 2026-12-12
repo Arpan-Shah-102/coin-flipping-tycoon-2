@@ -1,0 +1,34 @@
+.theme-section {
+  & h2 {
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+  }
+
+  & > .flexbox {
+    flex-wrap: wrap;
+  }
+}
+
+.box.coin-skin {
+  & .flexbox.coin-images img {
+    height: 65px;
+    width: 65px;
+    filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.5));
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      transform: translate(-2px, -2px);
+      filter: drop-shadow(5px 5px 0 rgba(0, 0, 0, 0.5));
+    }
+    &:active {
+      transform: translate(2px, 2px);
+      filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.5));
+      opacity: 0.8;
+    }
+  }
+
+  & h4 {
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+    font-size: 18px;
+  }
+}

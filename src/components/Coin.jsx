@@ -3,10 +3,10 @@ import { coinSkins } from "../utils/coinSkins";
 import "./Coin.css";
 
 export function Coin({ money, setMoney, betLeverage, selectedCoinSkin }) {
-  const [coinSkin, setCoinSkin] = useState('/heads-or-tails.png');
   const [sideSelected, setSideSelected] = useState(localStorage.getItem('sideSelected') || 'heads');
   const [coinSide, setCoinSide] = useState(sideSelected == 'heads' ? 0 : 1);
   const [betAmount, setBetAmount] = useState(localStorage.getItem('betAmount') || 10);
+  const [isFlipping, setIsFlipping] = useState(false);
 
   useEffect(() => {
     localStorage.setItem('sideSelected', sideSelected);
@@ -30,20 +30,17 @@ export function Coin({ money, setMoney, betLeverage, selectedCoinSkin }) {
     setCoinSide(newSide == 'heads' ? 0 : 1);
   }
 
-  const coin = document.querySelector('.coin');
-  const betInput = document.querySelector('.bet-input');
-  const sideButtons = document.querySelectorAll('.side-selection button');
   function flipCoin() {
+    if (isFlipping) {
+      return;
+    }
     if (betAmount > money) {
       alert("You don't have enough money to place that bet!");
       return;
     }
+    setIsFlipping(true);
     setMoney(Number(money) - Number(betAmount));
     const result = Math.random() < 0.5 ? 0 : 1;
-
-    betInput.disabled = true;
-    sideButtons.forEach(button => button.disabled = true);
-    coin.classList.add('spinning');
 
     for (let i = 0; i < 4; i++) {
       setTimeout(() => {
@@ -51,14 +48,11 @@ export function Coin({ money, setMoney, betLeverage, selectedCoinSkin }) {
       }, i * 250);
     }
     setTimeout(() => {
-      coin.classList.remove('spinning');
       setCoinSide(result);
-
-      betInput.disabled = false;
-      sideButtons.forEach(button => button.disabled = false);
+      setIsFlipping(false);
 
       if (result == (sideSelected == 'heads' ? 0 : 1)) {
-        setMoney(Number(money) + betAmount);
+        setMoney(Number(money) + Number(betAmount));
       }
     }, 1000);
   }
@@ -69,7 +63,7 @@ export function Coin({ money, setMoney, betLeverage, selectedCoinSkin }) {
         onClick={flipCoin}
         src={!coinSide ? coinSkins[selectedCoinSkin].heads : coinSkins[selectedCoinSkin].tails}
         alt={`Coin showing ${coinSide ? 'tails' : 'heads'}`}
-        className="coin"
+        className={`coin ${isFlipping ? 'spinning' : ''}`}
       />
       <label>
         Bet:
@@ -82,16 +76,19 @@ export function Coin({ money, setMoney, betLeverage, selectedCoinSkin }) {
           placeholder="Bet Amount"
           step="1"
           className="bet-input"
+          disabled={isFlipping}
         />
       </label>
       <div className="side-selection">
         <button
           className={`${sideSelected != "heads" ? "secondary" : ""} blue heads`}
           onClick={() => handleChangeSide('heads')}
+          disabled={isFlipping}
         >Heads</button>
         <button
           className={`${sideSelected != "tails" ? "secondary" : ""} red tails`}
           onClick={() => handleChangeSide('tails')}
+          disabled={isFlipping}
         >Tails</button>
       </div>
     </main>

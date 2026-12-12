@@ -1,36 +1,58 @@
 export const coinSkins = [
   {
     "heads": "/coin-skins/heads/default.png",
-    "tails": "/coin-skins/tails/default.png"
+    "tails": "/coin-skins/tails/default.png",
+    "name": "Default",
+    "price": 0
   }, {
     "heads": "/coin-skins/heads/penny.png",
-    "tails": "/coin-skins/tails/penny.png"
+    "tails": "/coin-skins/tails/penny.png",
+    "name": "Penny",
+    "price": 50
   }, {
     "heads": "/coin-skins/heads/nickel.png",
-    "tails": "/coin-skins/tails/nickel.png"
+    "tails": "/coin-skins/tails/nickel.png",
+    "name": "Nickel",
+    "price": 250
   }, {
     "heads": "/coin-skins/heads/dime.png",
-    "tails": "/coin-skins/tails/dime.png"
+    "tails": "/coin-skins/tails/dime.png",
+    "name": "Dime",
+    "price": 500
   }, {
     "heads": "/coin-skins/heads/quarter.png",
-    "tails": "/coin-skins/tails/quarter.png"
+    "tails": "/coin-skins/tails/quarter.png",
+    "name": "Quarter",
+    "price": 1250
   }, {
     "heads": "/coin-skins/heads/half-dollar.png",
-    "tails": "/coin-skins/tails/half-dollar.png"
+    "tails": "/coin-skins/tails/half-dollar.png",
+    "name": "Half-Dollar",
+    "price": 2500
   }, {
     "heads": "/coin-skins/heads/pound.png",
-    "tails": "/coin-skins/tails/pound.png"
+    "tails": "/coin-skins/tails/pound.png",
+    "name": "Pound",
+    "price": 6500
   }, {
     "heads": "/coin-skins/heads/euro.png",
-    "tails": "/coin-skins/tails/euro.png"
+    "tails": "/coin-skins/tails/euro.png",
+    "name": "Euro",
+    "price": 5500
   }, {
     "heads": "/coin-skins/heads/china.png",
-    "tails": "/coin-skins/tails/china.png"
+    "tails": "/coin-skins/tails/china.png",
+    "name": "Yuan",
+    "price": 750
   }, {
     "heads": "/coin-skins/heads/dubai.png",
-    "tails": "/coin-skins/tails/dubai.png"
+    "tails": "/coin-skins/tails/dubai.png",
+    "name": "Dirham",
+    "price": 1350
   }, {
     "heads": "/coin-skins/heads/rupee.png",
-    "tails": "/coin-skins/tails/rupee.png"
+    "tails": "/coin-skins/tails/rupee.png",
+    "name": "Rupee",
+    "price": 500
   }
 ]

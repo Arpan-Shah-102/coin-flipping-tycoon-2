@@ -13,6 +13,15 @@ A tycoon game where you have to try and guess if a coin will land on heads or ta
 
 ### Update Log
 
+#### Coin Skins Update V1.5 - 12/11/2026
+This was a bigger update which is why it took a while
+1. Added coin skins section
+2. You can buy coin skins
+3. You can change coin skins
+4. Added settings section
+5. Refactored some code
+6. Bug Fixes
+
 #### Navbar Update V1.0 - 12/5/2026
 1. Make Menu Screen
 2. Made menu toggle work

@@ -29,11 +29,11 @@ button {
     }
   }
   &.green {
-    background-color: #4dff4d;
+    background-color: #49e649;
     color: white;
 
     &:hover {
-      background-color: #4dff4d;
+      background-color: #49e649;
       color: white;
     }
   }
@@ -46,6 +46,15 @@ button {
       color: white;
     }
   }
+  &.yellow {
+    background-color: #FFD700;
+    color: white;
+
+    &:hover {
+      background-color: #FFD700;
+      color: white;
+    }
+  }
   &.secondary {
     background-color: white;
     color: black;
@@ -54,4 +63,34 @@ button {
     pointer-events: none;
     opacity: 0.75;
   }
+}
+
+.game-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+}
+.flexbox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+}
+.box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 200px;
+  width: 200px;
+  border: 3px solid black;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+  padding: 12px;
+  margin: 12px;
+  text-align: center;
+  background-color: white;
 }
