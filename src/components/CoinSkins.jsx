@@ -22,8 +22,8 @@ export function CoinSkins({ money, setMoney, unlockedCoinSkins, setUnlockedCoinS
   }
 
   return (
-    <section className="game-section theme-section">
-      <h2>Coin Skins</h2>
+    <section className="game-section theme-section" id="coin-skins">
+      <h2>Skins</h2>
       <div className="flexbox">
 
         {coinSkins.map((skin, index) => (

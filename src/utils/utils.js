@@ -5,5 +5,8 @@ export function delayAlert(message, delay = 50) {
 }
 
 export function moneyFormat(amount) {
+  if (isNaN(amount)) {
+    return amount;
+  }
   return `$${amount.toLocaleString()}`;
 }

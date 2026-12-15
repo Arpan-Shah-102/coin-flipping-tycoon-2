@@ -21,6 +21,11 @@ export function Navigation({money}) {
       setAchievementsShown(!achievementsShown);
     }
   }
+  function navigateToSection(e, sectionId) {
+    e.preventDefault();
+    document.getElementById(sectionId).scrollIntoView({ behavior: "smooth" });
+    setMenuShown(false);
+  }
 
   return (
     <>
@@ -36,7 +41,10 @@ export function Navigation({money}) {
       <div className="menu">
         <h2>Menu</h2>
         <ul>
-          <li><a href="#">Menu not finished yet</a></li>
+          <li><a href="#coin" onClick={(e) => navigateToSection(e, "coin")}>Coin</a></li>
+          <li><a href="#upgrades" onClick={(e) => navigateToSection(e, "upgrades")}>Upgrades</a></li>
+          <li><a href="#coin-skins" onClick={(e) => navigateToSection(e, "coin-skins")}> Skins</a></li>
+          <li><a href="#settings" onClick={(e) => navigateToSection(e, "settings")}>Settings</a></li>
         </ul>
       </div>
     </section>

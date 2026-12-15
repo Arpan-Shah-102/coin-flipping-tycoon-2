@@ -21,13 +21,21 @@ export function Settings() {
   }
 
   return (
-    <section className="game-section settings">
-      <h2>Settings</h2>
-      <div className="flexbox">
-        <button onClick={resetGame} className="red">Reset Game</button>
-        {/* <button onClick={developerMoneySet} className="yellow">Developer Money</button> */}
-      </div>
-    </section>
+    <>
+      <section className="game-section settings" id="settings">
+        <h2>Settings</h2>
+        <div className="flexbox">
+          <button onClick={resetGame} className="red">Reset Game</button>
+          {/* <button onClick={developerMoneySet} className="yellow">Developer Money</button> */}
+        </div>
+      </section>
+      <hr />
+      <footer>
+        <p>&copy; {new Date().getFullYear()} Arpan Shah; All rights reserved.</p>
+        <p>Developed entirely by Arpan Shah</p>
+        <p>Open Source Project (<a target="_blank" href="https://github.com/Arpan-Shah-102/coin-flipping-tycoon-2">See Code</a>)</p>
+      </footer>
+    </>
   );
 }
 

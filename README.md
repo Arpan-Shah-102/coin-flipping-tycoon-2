@@ -13,6 +13,16 @@ A tycoon game where you have to try and guess if a coin will land on heads or ta
 
 ### Update Log
 
+#### Upgrades Update V2.0 - 12/14/2026
+This is another big update that added a good amount of things
+1. Added upgrading coin sides
+2. Added increasing bet leverage
+3. Added the ability to change bet leverage
+4. Fixed bet leverage bugs
+5. Fixed Upgrades bugs
+6. Altered some code
+7. Miscellaneous Bug Fixes
+
 #### Coin Skins Update V1.5 - 12/11/2026
 This was a bigger update which is why it took a while
 1. Added coin skins section

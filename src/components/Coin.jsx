@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { coinSkins } from "../utils/coinSkins";
 import "./Coin.css";
 
-export function Coin({ money, setMoney, betLeverage, selectedCoinSkin }) {
+export function Coin({ headsOdds, money, setMoney, betLeverage, selectedCoinSkin }) {
   const [sideSelected, setSideSelected] = useState(localStorage.getItem('sideSelected') || 'heads');
   const [coinSide, setCoinSide] = useState(sideSelected == 'heads' ? 0 : 1);
   const [betAmount, setBetAmount] = useState(localStorage.getItem('betAmount') || 10);
@@ -17,8 +17,10 @@ export function Coin({ money, setMoney, betLeverage, selectedCoinSkin }) {
 
   function alterBetAmount(event) {
     let newBetAmount = parseInt(event.target.value);
-    if (newBetAmount > money * betLeverage) {
+    if (newBetAmount >= money * betLeverage) {
       newBetAmount = money * betLeverage;
+    } else if (money >= 1000) {
+      newBetAmount = Math.min(newBetAmount, 1000 * betLeverage);
     } else {
       newBetAmount = Math.max(1, newBetAmount);
     }
@@ -34,13 +36,13 @@ export function Coin({ money, setMoney, betLeverage, selectedCoinSkin }) {
     if (isFlipping) {
       return;
     }
-    if (betAmount > money) {
+    if (betAmount > money * betLeverage) {
       alert("You don't have enough money to place that bet!");
       return;
     }
     setIsFlipping(true);
-    setMoney(Number(money) - Number(betAmount));
-    const result = Math.random() < 0.5 ? 0 : 1;
+    setMoney(Number(money) - parseInt(betAmount * betLeverage));
+    const result = Math.random() < headsOdds ? 0 : 1;
 
     for (let i = 0; i < 4; i++) {
       setTimeout(() => {
@@ -52,13 +54,13 @@ export function Coin({ money, setMoney, betLeverage, selectedCoinSkin }) {
       setIsFlipping(false);
 
       if (result == (sideSelected == 'heads' ? 0 : 1)) {
-        setMoney(Number(money) + Number(betAmount));
+        setMoney(Number(money) + parseInt(betAmount * betLeverage));
       }
     }, 1000);
   }
 
   return (
-    <main className="coin-section">
+    <main className="coin-section" id="coin">
       <img
         onClick={flipCoin}
         src={!coinSide ? coinSkins[selectedCoinSkin].heads : coinSkins[selectedCoinSkin].tails}
@@ -72,7 +74,7 @@ export function Coin({ money, setMoney, betLeverage, selectedCoinSkin }) {
           type="number"
           value={betAmount}
           min="1"
-          max={money * betLeverage}
+          max={money >= 1000 ? 1000 * betLeverage : money * betLeverage}
           placeholder="Bet Amount"
           step="1"
           className="bet-input"

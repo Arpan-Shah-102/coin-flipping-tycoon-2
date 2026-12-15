@@ -9,11 +9,13 @@ import './App.css'
 function App() {
   const [gameLost, setGameLost] = useState(false);
   const [money, setMoney] = useState(localStorage.getItem('money') || (gameLost ? 0 : 100));
-  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+  const [headsOdds, setHeadsOdds] = useState(localStorage.getItem('headsOdds') || 0.5);
   const [highestBetLeverage, setHighestBetLeverage] = useState(localStorage.getItem('highestBetLeverage') || 1);
   const [betLeverage, setBetLeverage] = useState(localStorage.getItem('betLeverage') || 1);
   const [unlockedCoinSkins, setUnlockedCoinSkins] = useState(JSON.parse(localStorage.getItem('unlockedCoinSkins')) || [0]);
   const [selectedCoinSkin, setSelectedCoinSkin] = useState(localStorage.getItem('selectedCoinSkin') || 0);
+  const [upgradeLevels, setUpgradeLevels] = useState(JSON.parse(localStorage.getItem('upgradeLevels')) || { heads: 0, tails: 0 });
+  const [leverageLevel, setLeverageLevel] = useState(localStorage.getItem('leverageLevel') || 0);
 
   function gameOver() {
     setGameLost(true);
@@ -26,9 +28,8 @@ function App() {
     }
   }, [money]);
   useEffect(() => {
-    localStorage.setItem('theme', theme);
-    document.body.className = theme;
-  }, [theme]);
+    localStorage.setItem('headsOdds', headsOdds);
+  }, [headsOdds]);
   useEffect(() => {
     localStorage.setItem('gameLost', gameLost);
   }, [gameLost]);
@@ -46,6 +47,12 @@ function App() {
   useEffect(() => {
     localStorage.setItem('highestBetLeverage', highestBetLeverage);
   }, [highestBetLeverage]);
+  useEffect(() => {
+    localStorage.setItem('upgradeLevels', JSON.stringify(upgradeLevels));
+  }, [upgradeLevels]);
+  useEffect(() => {
+    localStorage.setItem('leverageLevel', leverageLevel);
+  }, [leverageLevel]);
 
   return (
     <>
@@ -55,11 +62,22 @@ function App() {
         setMoney={setMoney}
         betLeverage={betLeverage}
         selectedCoinSkin={selectedCoinSkin}
+        headsOdds={headsOdds}
       />
-      {/* <Upgrades
+      <Upgrades
         money={money}
         setMoney={setMoney}
-      /> */}
+        betLeverage={betLeverage}
+        highestBetLeverage={highestBetLeverage}
+        setBetLeverage={setBetLeverage}
+        setHighestBetLeverage={setHighestBetLeverage}
+        headsOdds={headsOdds}
+        setHeadsOdds={setHeadsOdds}
+        upgradeLevels={upgradeLevels}
+        setUpgradeLevels={setUpgradeLevels}
+        leverageLevel={leverageLevel}
+        setLeverageLevel={setLeverageLevel}
+      />
       <CoinSkins
         money={money}
         setMoney={setMoney}
