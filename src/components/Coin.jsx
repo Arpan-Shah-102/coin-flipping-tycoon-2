@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { coinSkins } from "../utils/coinSkins";
 import "./Coin.css";
 
-export function Coin({ headsOdds, money, setMoney, betLeverage, selectedCoinSkin }) {
+export function Coin({ checkGameOver, onLoan, loanAmount, setLoanAmount, headsOdds, money, setMoney, betLeverage, selectedCoinSkin }) {
   const [sideSelected, setSideSelected] = useState(localStorage.getItem('sideSelected') || 'heads');
   const [coinSide, setCoinSide] = useState(sideSelected == 'heads' ? 0 : 1);
   const [betAmount, setBetAmount] = useState(localStorage.getItem('betAmount') || 10);
@@ -41,7 +41,8 @@ export function Coin({ headsOdds, money, setMoney, betLeverage, selectedCoinSkin
       return;
     }
     setIsFlipping(true);
-    setMoney(Number(money) - parseInt(betAmount * betLeverage));
+    setMoney(Number(money) - parseInt(betAmount));
+    setLoanAmount(onLoan ? Number(loanAmount) + 25 : loanAmount);
     const result = Math.random() < headsOdds ? 0 : 1;
 
     for (let i = 0; i < 4; i++) {
@@ -56,6 +57,7 @@ export function Coin({ headsOdds, money, setMoney, betLeverage, selectedCoinSkin
       if (result == (sideSelected == 'heads' ? 0 : 1)) {
         setMoney(Number(money) + parseInt(betAmount * betLeverage));
       }
+      checkGameOver();
     }, 1000);
   }
 

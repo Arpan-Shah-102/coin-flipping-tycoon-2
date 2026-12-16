@@ -44,6 +44,7 @@ export function Navigation({money}) {
           <li><a href="#coin" onClick={(e) => navigateToSection(e, "coin")}>Coin</a></li>
           <li><a href="#upgrades" onClick={(e) => navigateToSection(e, "upgrades")}>Upgrades</a></li>
           <li><a href="#coin-skins" onClick={(e) => navigateToSection(e, "coin-skins")}> Skins</a></li>
+          <li><a href="#loans" onClick={(e) => navigateToSection(e, "loans")}> Loans</a></li>
           <li><a href="#settings" onClick={(e) => navigateToSection(e, "settings")}>Settings</a></li>
         </ul>
       </div>

@@ -13,6 +13,13 @@ A tycoon game where you have to try and guess if a coin will land on heads or ta
 
 ### Update Log
 
+#### Loan Update V2.3 - 12/15/2026
+This updated added loans which was pretty simple
+1. Added taking loans
+2. Added paying back loans
+3. Updated game over logic so it can be developed when ready
+4. Miscellaneous Bug Fixes
+
 #### Upgrades Update V2.0 - 12/14/2026
 This is another big update that added a good amount of things
 1. Added upgrading coin sides
