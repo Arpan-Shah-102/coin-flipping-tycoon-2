@@ -1,7 +1,7 @@
 import "./Loans.css";
 import { delayAlert } from "../utils/utils";
 
-export function Loans({ checkGameOver, loanAmount, setLoanAmount, money, setMoney, onLoan, setOnLoan }) {
+export function Loans({ loanAmount, setLoanAmount, money, setMoney, onLoan, setOnLoan }) {
   function getLoan() {
     if (onLoan) {
       delayAlert("You already have a loan");
@@ -19,7 +19,6 @@ export function Loans({ checkGameOver, loanAmount, setLoanAmount, money, setMone
     setOnLoan(false);
     setMoney(Number(money) - Number(loanAmount));
     setLoanAmount(0);
-    checkGameOver();
   }
 
   return (

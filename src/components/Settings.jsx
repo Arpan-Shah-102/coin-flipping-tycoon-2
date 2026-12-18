@@ -26,7 +26,7 @@ export function Settings() {
         <h2>Settings</h2>
         <div className="flexbox">
           <button onClick={resetGame} className="red">Reset Game</button>
-          <button onClick={developerMoneySet} className="yellow">Developer Money</button>
+          {/* <button onClick={developerMoneySet} className="yellow">Developer Money</button> */}
         </div>
       </section>
       <hr />

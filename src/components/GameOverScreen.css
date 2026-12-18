@@ -1,0 +1,22 @@
+.game-over-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100dvh;
+  width: 100dvw;
+  flex-direction: column;
+  z-index: 999;
+  color: white;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+
+  &.red {
+    background-color: rgba(255, 77, 77, 0.75);
+  }
+  &.green {
+    background-color: rgba(73, 230, 73, 0.75);
+  }
+
+  &.hidden {
+    display: none;
+  }
+}

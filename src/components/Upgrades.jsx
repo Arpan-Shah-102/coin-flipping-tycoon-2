@@ -2,7 +2,7 @@ import "./Upgrades.css";
 import {upgradePrices, leveragePrices} from "../utils/upgradePrices";
 import { delayAlert, moneyFormat } from "../utils/utils";
 
-export default function Upgrades({ checkGameOver, leverageLevel, setLeverageLevel, upgradeLevels, setUpgradeLevels, money, setMoney, betLeverage, highestBetLeverage, setBetLeverage, setHighestBetLeverage, headsOdds, setHeadsOdds }) {
+export default function Upgrades({ leverageLevel, setLeverageLevel, upgradeLevels, setUpgradeLevels, money, setMoney, betLeverage, highestBetLeverage, setBetLeverage, setHighestBetLeverage, headsOdds, setHeadsOdds }) {
   function upgradeChance(type) {
     if (upgradePrices[Math.abs(upgradeLevels[type])] === 'Max' && upgradeLevels[type] > 0) {
       delayAlert("Max level already reached");
@@ -26,7 +26,6 @@ export default function Upgrades({ checkGameOver, leverageLevel, setLeverageLeve
         tails: upgradeLevels.tails + 1
       });
     }
-    checkGameOver();
   }
 
   function upgradeLeverage() {
@@ -43,7 +42,6 @@ export default function Upgrades({ checkGameOver, leverageLevel, setLeverageLeve
     setLeverageLevel(leverageLevel + 1);
     setHighestBetLeverage(Number(highestBetLeverage) + 0.1);
     setBetLeverage(Number(betLeverage) + 0.1);
-    checkGameOver();
   }
 
   function changeLeverage(event) {

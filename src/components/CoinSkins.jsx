@@ -2,7 +2,7 @@ import "./CoinSkins.css";
 import { coinSkins } from "../utils/coinSkins";
 import { delayAlert } from "../utils/utils";
 
-export function CoinSkins({ checkGameOver, money, setMoney, unlockedCoinSkins, setUnlockedCoinSkins, selectedCoinSkin, setSelectedCoinSkin }) {
+export function CoinSkins({ money, setMoney, unlockedCoinSkins, setUnlockedCoinSkins, selectedCoinSkin, setSelectedCoinSkin }) {
   function buySkin(skin, index) {
     if (unlockedCoinSkins.includes(index)) {
       changeSkin(index);
@@ -16,7 +16,6 @@ export function CoinSkins({ checkGameOver, money, setMoney, unlockedCoinSkins, s
     setMoney(money - skin.price);
     setUnlockedCoinSkins([...unlockedCoinSkins, index]);
     changeSkin(index);
-    checkGameOver();
   }
   function changeSkin(index) {
     setSelectedCoinSkin(index);

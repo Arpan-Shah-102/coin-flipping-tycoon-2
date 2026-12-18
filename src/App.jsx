@@ -1,14 +1,17 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import Navigation from './components/Navigation'
 import Coin from './components/Coin'
 import Upgrades from './components/Upgrades'
 import CoinSkins from './components/CoinSkins'
 import Loans from './components/Loans'
 import Settings from './components/Settings'
+import GameOverScreen from './components/GameOverScreen'
 import './App.css'
 
 function App() {
   const [gameLost, setGameLost] = useState(false);
+  const [gameLostType, setGameLostType] = useState(localStorage.getItem('gameLostType') || '');
+  const [gameLossScreenShown, setGameLossScreenShown] = useState(localStorage.getItem('gameLossScreenShown') === 'false');
   const [money, setMoney] = useState(localStorage.getItem('money') || (gameLost ? 0 : 100));
   const [headsOdds, setHeadsOdds] = useState(localStorage.getItem('headsOdds') || 0.5);
   const [highestBetLeverage, setHighestBetLeverage] = useState(localStorage.getItem('highestBetLeverage') || 1);
@@ -19,10 +22,12 @@ function App() {
   const [leverageLevel, setLeverageLevel] = useState(localStorage.getItem('leverageLevel') || 0);
   const [onLoan, setOnLoan] = useState(localStorage.getItem('onLoan') === 'true');
   const [loanAmount, setLoanAmount] = useState(localStorage.getItem('loanAmount') || 0);
+  const [flipInProgress, setFlipInProgress] = useState(false);
 
-  function gameOver(isLoanActive) {
+  const gameOver = useCallback((type) => {
     setGameLost(true);
-  }
+    setGameLostType(type);
+  }, []);
 
   useEffect(() => {
     localStorage.setItem('money', money);
@@ -61,15 +66,21 @@ function App() {
     localStorage.setItem('loanAmount', loanAmount);
   }, [loanAmount]);
 
-  function checkGameOver() {
+  useEffect(() => {
+    if (flipInProgress) {
+      return;
+    }
+
     if (onLoan && loanAmount > 500) {
       gameOver('loan');
     } else if (money < 1 && onLoan) {
       gameOver('loan-moneyless');
     } else if (money < 1) {
       gameOver('moneyless');
+    } else if (money >= 100000 /* win condition */) {
+      gameOver('win');
     }
-  }
+  }, [money, onLoan, loanAmount, flipInProgress, gameOver]);
 
   return (
     <>
@@ -77,13 +88,13 @@ function App() {
       <Coin
         money={money}
         setMoney={setMoney}
+        setFlipInProgress={setFlipInProgress}
         betLeverage={betLeverage}
         selectedCoinSkin={selectedCoinSkin}
         headsOdds={headsOdds}
         onLoan={onLoan}
         loanAmount={loanAmount}
         setLoanAmount={setLoanAmount}
-        checkGameOver={checkGameOver}
       />
       <Upgrades
         money={money}
@@ -98,7 +109,6 @@ function App() {
         setUpgradeLevels={setUpgradeLevels}
         leverageLevel={leverageLevel}
         setLeverageLevel={setLeverageLevel}
-        checkGameOver={checkGameOver}
       />
       <CoinSkins
         money={money}
@@ -107,7 +117,6 @@ function App() {
         setUnlockedCoinSkins={setUnlockedCoinSkins}
         selectedCoinSkin={selectedCoinSkin}
         setSelectedCoinSkin={setSelectedCoinSkin}
-        checkGameOver={checkGameOver}
       />
       <Loans
         money={money}
@@ -116,9 +125,24 @@ function App() {
         setOnLoan={setOnLoan}
         loanAmount={loanAmount}
         setLoanAmount={setLoanAmount}
-        checkGameOver={checkGameOver}
+      />
+      <GameOverScreen
+        gameLost={gameLost}
+        setGameLost={setGameLost}
+        money={money}
+        setMoney={setMoney}
+        setOnLoan={setOnLoan}
+        setLoanAmount={setLoanAmount}
+        gameLostType={gameLostType}
+        setGameLostType={setGameLostType}
+        gameLossScreenShown={gameLossScreenShown}
+        setGameLossScreenShown={setGameLossScreenShown}
       />
       <Settings />
+
+      {/* Drip could be called Flair */}
+      {/* Relics could be a lootbox for random items */}
+      {/* Mints (like US mint get it) acts as trophies */}
     </>
   )
 }

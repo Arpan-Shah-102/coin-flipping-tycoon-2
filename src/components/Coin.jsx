@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { coinSkins } from "../utils/coinSkins";
 import "./Coin.css";
 
-export function Coin({ checkGameOver, onLoan, loanAmount, setLoanAmount, headsOdds, money, setMoney, betLeverage, selectedCoinSkin }) {
+export function Coin({ onLoan, loanAmount, setLoanAmount, headsOdds, money, setMoney, setFlipInProgress, betLeverage, selectedCoinSkin }) {
   const [sideSelected, setSideSelected] = useState(localStorage.getItem('sideSelected') || 'heads');
   const [coinSide, setCoinSide] = useState(sideSelected == 'heads' ? 0 : 1);
   const [betAmount, setBetAmount] = useState(localStorage.getItem('betAmount') || 10);
@@ -41,6 +41,7 @@ export function Coin({ checkGameOver, onLoan, loanAmount, setLoanAmount, headsOd
       return;
     }
     setIsFlipping(true);
+    setFlipInProgress(true);
     setMoney(Number(money) - parseInt(betAmount));
     setLoanAmount(onLoan ? Number(loanAmount) + 25 : loanAmount);
     const result = Math.random() < headsOdds ? 0 : 1;
@@ -55,9 +56,9 @@ export function Coin({ checkGameOver, onLoan, loanAmount, setLoanAmount, headsOd
       setIsFlipping(false);
 
       if (result == (sideSelected == 'heads' ? 0 : 1)) {
-        setMoney(Number(money) + parseInt(betAmount * betLeverage));
+        setMoney(currentMoney => Number(currentMoney) + parseInt(betAmount) + parseInt(betAmount * betLeverage));
       }
-      checkGameOver();
+      setFlipInProgress(false);
     }, 1000);
   }
 

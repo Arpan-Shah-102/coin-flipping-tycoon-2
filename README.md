@@ -13,6 +13,14 @@ A tycoon game where you have to try and guess if a coin will land on heads or ta
 
 ### Update Log
 
+#### Game Over Update V2.5 - 12/17/2026
+This update added game over screens so you have to stop playing if you're out of money. There were some bugs which is why it took longer than a day.
+1. Added losing via unpaid loan screen
+2. Added losing via no money screen
+3. Added via not enough money to pay off loan screen
+4. Added scafold for win screen
+5. Miscellaneous Bug Fixes
+
 #### Loan Update V2.3 - 12/15/2026
 This updated added loans which was pretty simple
 1. Added taking loans
